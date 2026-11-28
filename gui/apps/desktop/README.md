@@ -71,7 +71,9 @@ pnpm exec turbo run smoke:packaged --filter=@cloudroom/desktop
 Artifacts are written under `apps/desktop/release.noindex/`. The default macOS build
 is Apple Silicon arm64; `desktop:build:mac-intel` builds the Intel x64 variant
 (`.github/workflows/macos-intel.yml` runs it on an Intel runner and uploads the
-DMG and ZIP). Without signing secrets, local builds
+DMG and ZIP). The Linux build (`desktop:build:linux`) produces an AppImage, an rpm
+and a deb for x64; `.github/workflows/linux-x64.yml` runs it on Ubuntu and uploads
+all three. Without signing secrets, local builds
 sign with a code-signing identity auto-discovered from the keychain and skip
 notarization. A valid signature matters even for local builds: macOS
 provenance-tracks unsigned apps, forcing syspolicyd to evaluate every exec in
