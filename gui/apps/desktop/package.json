@@ -5,6 +5,7 @@
   "description": "macOS, Linux, and Windows Electron shell for Cloudroom",
   "homepage": "https://www.cloudroom.dev",
   "author": { "name": "Cloudroom", "email": "david@cloudroom.dev" },
+  "license": "Apache-2.0",
   "main": "dist/main.js",
   "desktopName": "cloudroom-dev.desktop",
   "packageManager": "pnpm@10.34.9",
