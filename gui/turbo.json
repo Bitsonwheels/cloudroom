@@ -245,6 +245,12 @@
       "outputs": ["release.noindex/**"],
       "passThroughEnv": ["*"]
     },
+    "@cloudroom/desktop#desktop:build:mac-intel": {
+      "dependsOn": ["bb-app#build", "@cloudroom/desktop#build"],
+      "cache": false,
+      "outputs": ["release.noindex/**"],
+      "passThroughEnv": ["*"]
+    },
     "@cloudroom/desktop#desktop:build:linux": {
       "dependsOn": ["bb-app#build", "@cloudroom/desktop#build"],
       "cache": false,

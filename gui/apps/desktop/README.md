@@ -68,8 +68,10 @@ pnpm exec turbo run desktop:build --filter=@cloudroom/desktop
 pnpm exec turbo run smoke:packaged --filter=@cloudroom/desktop
 ```
 
-Artifacts are written under `apps/desktop/release.noindex/`. The macOS build is Apple
-Silicon arm64-only; Intel Macs are not a target. Without signing secrets, local builds
+Artifacts are written under `apps/desktop/release.noindex/`. The default macOS build
+is Apple Silicon arm64; `desktop:build:mac-intel` builds the Intel x64 variant
+(`.github/workflows/macos-intel.yml` runs it on an Intel runner and uploads the
+DMG and ZIP). Without signing secrets, local builds
 sign with a code-signing identity auto-discovered from the keychain and skip
 notarization. A valid signature matters even for local builds: macOS
 provenance-tracks unsigned apps, forcing syspolicyd to evaluate every exec in
@@ -90,7 +92,7 @@ that the collector never selected. The explicit file set enters both ASAR's
 file index and its unpacked resources before signing.
 
 Packaging runs an offline npm smoke check in `afterPack`, before signing or
-publishing. This requires a native target host (macOS arm64 or Linux x64).
+publishing. This requires a native target host (macOS arm64 or x64, or Linux x64).
 `smoke:packaged` repeats it against the resulting artifact. To run only npm
 verification without opening a desktop window:
 
