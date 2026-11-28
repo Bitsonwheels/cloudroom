@@ -3,6 +3,8 @@
   "version": "0.0.0-dev",
   "private": true,
   "description": "macOS, Linux, and Windows Electron shell for Cloudroom",
+  "homepage": "https://www.cloudroom.dev",
+  "author": { "name": "Cloudroom", "email": "david@cloudroom.dev" },
   "main": "dist/main.js",
   "desktopName": "cloudroom-dev.desktop",
   "packageManager": "pnpm@10.34.9",
